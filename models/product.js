@@ -113,7 +113,7 @@ const Product = sequelize.define(
     },
   },
   {
-    tableName: "Product",
+    tableName: "products",
     timestamps: true,
     underscored: true,
   },

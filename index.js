@@ -12,7 +12,12 @@ app.use("/categories", require("./routes/categoryRoute"));
 app.use("/products", require("./routes/productRoute"));
 app.use(errorHandler);
 
-sequelize.sync().then(() => {
-  console.log("Database connected and syncronized");
-  app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
-});
+sequelize
+  .authenticate()
+  .then(() => {
+    console.log("Database connected");
+    app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+  })
+  .catch((error) => {
+    console.error("Error connecting to the database", error);
+  });
